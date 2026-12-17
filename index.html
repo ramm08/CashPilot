@@ -1,91 +1,277 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CashPilot - Expense Manager</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CashPilot — a private, local-first personal expense and savings manager.">
+  <title>CashPilot — Personal Finance Control Center</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 17.5V9.8a2 2 0 0 1 1.1-1.78l6-3a2 2 0 0 1 1.8 0l6 3A2 2 0 0 1 20 9.8v7.7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 13h8M8 16h5"/></svg>
+        </div>
+        <div><strong>CashPilot</strong><span>Spend with purpose</span></div>
+      </div>
 
-    <header>
-        <h1>CashPilot</h1>
-        <p>Personal Expense & Savings Manager</p>
-    </header>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span><span>Dashboard</span></button>
+        <button class="nav-item" data-view="add-expense"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><span>Add Expense</span></button>
+        <button class="nav-item" data-view="transactions"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v16l-3-2-4 2-4-2-3 2V5a2 2 0 0 1 2-2Z"/><path d="M8 8h8M8 12h6"/></svg></span><span>Transactions</span></button>
+        <button class="nav-item" data-view="budgets"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M4 10h16M16 15h1"/></svg></span><span>Budgets</span></button>
+        <button class="nav-item" data-view="savings"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M5 9a7 7 0 0 1 13.5-2.5L21 8v5h-2a7 7 0 0 1-14 0Z"/><path d="M9 9h.01M8 17v3m8-3v3"/></svg></span><span>Savings Goals</span></button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span>Analytics</span></button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></span><span>Monthly Reports</span></button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.7-.6-1.4.9-1.9-2.1-2.1-1.9.9-1.4-.6L10.5 3h-3l-.7 2-1.4.6-1.9-.9-2.1 2.1.9 1.9-.6 1.4-2 .7v3l2 .7.6 1.4-.9 1.9 2.1 2.1 1.9-.9 1.4.6.7 2h3l.7-2 1.4-.6 1.9.9 2.1-2.1-.9-1.9.6-1.4Z" transform="scale(.82) translate(2.6 2.6)"/></svg></span><span>Settings</span></button>
+      </nav>
 
-    <main>
-        <section class="dashboard">
-            <div class="card">
-                <h3>Total Income</h3>
-                <h2 id="totalIncome">₹0</h2>
+      <div class="sidebar-footer">
+        <div class="discipline-card"><span>MONTHLY DISCIPLINE</span><strong id="sideBudgetPercent">0% used</strong><div class="mini-progress"><i id="sideBudgetBar"></i></div><small id="sideBudgetNote">Set a budget to begin</small></div>
+        <button class="nav-item" id="sidebarThemeBtn"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg></span><span>Toggle theme</span></button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation"><span></span><span></span><span></span></button>
+          <div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Your financial control center</p></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="month-chip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span id="currentMonthLabel"></span></div>
+          <button class="icon-btn" id="topThemeBtn" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></svg></button>
+          <button class="btn btn-primary" data-go="add-expense"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Quick add</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="demoBanner" class="demo-banner hidden"><strong>Demo workspace</strong><span>Sample data is isolated. Your personal data is unchanged.</span><button id="exitDemoBtn">Exit demo</button></div>
+        <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+        <!-- Dashboard -->
+        <section class="view active" id="view-dashboard">
+          <div id="setupBanner" class="setup-banner hidden">
+            <div><span class="eyebrow">GET STARTED</span><h2>Set your financial guardrails</h2><p>Add income, monthly spending limit, daily limit and a savings target before recording expenses.</p></div>
+            <button class="btn btn-primary" data-go="budgets">Set up budget</button>
+          </div>
+
+          <div class="summary-grid">
+            <article class="summary-card"><div class="summary-top"><span class="metric-icon navy"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M4 10h16M16 15h1"/></svg></span><span class="metric-label">Monthly budget</span></div><strong id="metricBudget">₹0</strong><small id="metricBudgetSub">Spending limit</small></article>
+            <article class="summary-card"><div class="summary-top"><span class="metric-icon coral"><svg viewBox="0 0 24 24"><path d="M12 19V5M7 10l5-5 5 5"/></svg></span><span class="metric-label">Amount spent</span></div><strong id="metricSpent">₹0</strong><small id="metricSpentSub">0 transactions</small></article>
+            <article class="summary-card"><div class="summary-top"><span class="metric-icon green"><svg viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></svg></span><span class="metric-label">Available budget</span></div><strong id="metricRemaining">₹0</strong><small>Limit minus expenses</small></article>
+            <article class="summary-card"><div class="summary-top"><span class="metric-icon teal"><svg viewBox="0 0 24 24"><path d="M4 17 9 12l3 3 7-8"/><path d="M14 7h5v5"/></svg></span><span class="metric-label">Estimated savings</span></div><strong id="metricSavings">₹0</strong><small>Income minus expenses</small></article>
+            <article class="summary-card"><div class="summary-top"><span class="metric-icon blue"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="metric-label">Spent today</span></div><strong id="metricToday">₹0</strong><small id="metricTodaySub">No daily limit</small></article>
+            <article class="summary-card"><div class="summary-top"><span class="metric-icon purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m15 9 4-4"/></svg></span><span class="metric-label">Savings target</span></div><strong id="metricTarget">₹0</strong><small id="metricTargetSub">0% achieved</small></article>
+          </div>
+
+          <div id="alertStrip" class="alert-strip hidden"><div class="alert-symbol">!</div><div><strong id="alertTitle"></strong><p id="alertText"></p></div><button class="text-btn" data-go="budgets">Review budget</button></div>
+
+          <div class="dashboard-grid">
+            <article class="panel budget-panel">
+              <div class="panel-header"><div><span class="eyebrow">MONTHLY CONTROL</span><h2>Budget utilization</h2></div><strong class="panel-stat" id="budgetPercent">0%</strong></div>
+              <div class="progress-track large"><i id="budgetProgress"></i></div>
+              <div class="progress-labels"><span id="budgetSpentLabel">₹0 spent</span><span id="budgetLimitLabel">of ₹0</span></div>
+              <div class="divider"></div>
+              <div class="dual-progress">
+                <div><div class="row-between"><span>Daily allowance</span><strong id="dailyPercent">0%</strong></div><div class="progress-track"><i id="dailyProgress"></i></div><small id="dailyProgressNote">Set a daily limit</small></div>
+                <div><div class="row-between"><span>Savings target</span><strong id="savingsPercent">0%</strong></div><div class="progress-track green"><i id="savingsProgress"></i></div><small id="savingsProgressNote">Set a savings target</small></div>
+              </div>
+            </article>
+
+            <article class="panel trend-panel">
+              <div class="panel-header"><div><span class="eyebrow">LAST 14 DAYS</span><h2>Spending trend</h2></div><button class="text-btn" data-go="analytics">View analytics</button></div>
+              <div class="chart-wrap chart-medium"><canvas id="dashboardTrendChart"></canvas><div class="chart-empty" id="dashboardChartEmpty">Add expenses to see your trend</div></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid lower-grid">
+            <article class="panel">
+              <div class="panel-header"><div><span class="eyebrow">ACTIVITY</span><h2>Recent transactions</h2></div><button class="text-btn" data-go="transactions">View all</button></div>
+              <div class="table-wrap"><table><thead><tr><th>Expense</th><th>Type</th><th>Date</th><th class="align-right">Amount</th></tr></thead><tbody id="recentTransactionsBody"></tbody></table><div class="empty-state compact" id="recentEmpty"><span class="empty-icon">↗</span><strong>No expenses yet</strong><p>Your latest transactions will appear here.</p><button class="text-btn" data-go="add-expense">Add first expense</button></div></div>
+            </article>
+            <article class="panel insights-preview">
+              <div class="panel-header"><div><span class="eyebrow">SMART GUIDANCE</span><h2>Financial insights</h2></div><button class="text-btn" data-go="analytics">See all</button></div>
+              <div id="insightsPreview" class="insight-list"></div>
+            </article>
+          </div>
+
+          <article class="panel bills-panel">
+            <div class="panel-header"><div><span class="eyebrow">NEXT 7 DAYS</span><h2>Upcoming bills</h2></div><button class="text-btn" data-go="settings">Manage recurring</button></div>
+            <div id="upcomingBills" class="upcoming-list"></div>
+          </article>
+        </section>
+
+        <!-- Add / edit expense -->
+        <section class="view" id="view-add-expense">
+          <div class="page-intro"><div><span class="eyebrow">NEW TRANSACTION</span><h2 id="expenseFormTitle">Record an expense</h2><p>CashPilot checks monthly and daily guardrails before saving.</p></div><div class="guardrail-pill"><span class="status-dot"></span><span id="guardrailSummary">Budget protection active</span></div></div>
+          <form id="expenseForm" class="panel form-panel" novalidate>
+            <input type="hidden" id="expenseId">
+            <div id="editNotice" class="edit-notice hidden"><span>You are editing an existing transaction. Limits will be recalculated without its previous amount.</span><button type="button" class="text-btn" id="cancelEditBtn">Cancel edit</button></div>
+            <div class="form-section"><div class="section-number">1</div><div class="section-heading"><h3>Expense details</h3><p>What did you spend on?</p></div>
+              <div class="form-grid">
+                <label class="field span-2"><span>Expense name</span><input id="expenseName" name="name" type="text" maxlength="80" placeholder="e.g. Weekly groceries" required><em class="error"></em></label>
+                <label class="field"><span>Amount</span><div class="input-prefix"><b class="currency-symbol">₹</b><input id="expenseAmount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div><em class="error"></em></label>
+                <label class="field"><span>Category</span><select id="expenseCategory" name="category" required></select><em class="error"></em></label>
+                <label class="field"><span>Date</span><input id="expenseDate" name="date" type="date" required><em class="error"></em></label>
+                <label class="field"><span>Payment method</span><select id="expensePayment" name="payment" required><option value="">Select method</option><option>Cash</option><option>UPI</option><option>Debit Card</option><option>Credit Card</option><option>Bank Transfer</option></select><em class="error"></em></label>
+              </div>
             </div>
-
-            <div class="card">
-                <h3>Total Expenses</h3>
-                <h2 id="totalExpenses">₹0</h2>
+            <div class="form-section"><div class="section-number">2</div><div class="section-heading"><h3>Spending priority</h3><p>This determines how strictly limits are applied.</p></div>
+              <div class="type-selector">
+                <label class="type-option essential"><input type="radio" name="expenseType" value="essential" checked><span class="radio-ui"></span><span class="type-icon"><svg viewBox="0 0 24 24"><path d="m12 3 8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><strong>Essential</strong><small>Needs such as food, rent, healthcare, education, transport or bills</small></span></label>
+                <label class="type-option nonessential"><input type="radio" name="expenseType" value="non-essential"><span class="radio-ui"></span><span class="type-icon"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 14H5Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></span><span><strong>Non-essential</strong><small>Wants such as shopping, entertainment, subscriptions or dining out</small></span></label>
+              </div>
             </div>
+            <div class="form-section"><div class="section-number">3</div><div class="section-heading"><h3>Notes</h3><p>Optional context for future review.</p></div><label class="field full"><span>Description / notes</span><textarea id="expenseNotes" name="notes" rows="4" maxlength="300" placeholder="Add a short note..."></textarea><small class="char-count"><span id="notesCount">0</span>/300</small></label></div>
+            <div class="form-actions"><button type="button" class="btn btn-secondary" data-go="dashboard">Cancel</button><button type="submit" class="btn btn-primary" id="saveExpenseBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Save expense</span></button></div>
+          </form>
+        </section>
 
-            <div class="card">
-                <h3>Remaining Balance</h3>
-                <h2 id="balance">₹0</h2>
+        <!-- Transactions -->
+        <section class="view" id="view-transactions">
+          <div class="page-intro"><div><span class="eyebrow">COMPLETE LEDGER</span><h2>Expense history</h2><p>Search, filter, review and correct every recorded expense.</p></div><div class="segmented"><button class="active" data-history-mode="list">List</button><button data-history-mode="calendar">Calendar</button></div></div>
+          <div class="panel filter-panel">
+            <div class="filter-grid">
+              <label class="search-field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="transactionSearch" type="search" placeholder="Search expense name"></label>
+              <select id="filterCategory"><option value="">All categories</option></select>
+              <input id="filterDate" type="date" aria-label="Filter by exact date">
+              <select id="filterPayment"><option value="">All payment methods</option><option>Cash</option><option>UPI</option><option>Debit Card</option><option>Credit Card</option><option>Bank Transfer</option></select>
+              <select id="filterType"><option value="">All expense types</option><option value="essential">Essential</option><option value="non-essential">Non-essential</option></select>
+              <select id="sortTransactions"><option value="date-desc">Newest first</option><option value="date-asc">Oldest first</option><option value="amount-desc">Amount: high to low</option><option value="amount-asc">Amount: low to high</option></select>
+              <button class="btn btn-quiet" id="clearFiltersBtn">Clear filters</button>
             </div>
+          </div>
+          <div id="historyListMode" class="panel table-panel">
+            <div class="table-summary"><span id="transactionCount">0 transactions</span><strong id="filteredTotal">₹0</strong></div>
+            <div class="table-wrap"><table class="transaction-table"><thead><tr><th>Expense</th><th>Category</th><th>Date</th><th>Payment</th><th>Priority</th><th class="align-right">Amount</th><th aria-label="Actions"></th></tr></thead><tbody id="transactionsBody"></tbody></table></div>
+            <div id="transactionsEmpty" class="empty-state"><span class="empty-icon">⌕</span><strong>No matching transactions</strong><p>Try changing your filters or record a new expense.</p></div>
+          </div>
+          <div id="historyCalendarMode" class="panel hidden"><div class="calendar-head"><button class="icon-btn" id="calendarPrev" aria-label="Previous month">‹</button><h3 id="calendarTitle"></h3><button class="icon-btn" id="calendarNext" aria-label="Next month">›</button></div><div class="calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="calendar-grid" id="expenseCalendar"></div></div>
+        </section>
 
-            <div class="card">
-                <h3>Total Savings</h3>
-                <h2 id="savings">₹0</h2>
+        <!-- Budgets -->
+        <section class="view" id="view-budgets">
+          <div class="page-intro"><div><span class="eyebrow">FINANCIAL GUARDRAILS</span><h2>Budgets & income</h2><p>Define the limits CashPilot will protect on every purchase.</p></div><div class="current-income"><span>Monthly income</span><strong id="budgetPageIncome">₹0</strong></div></div>
+          <div class="two-column settings-layout">
+            <form id="budgetForm" class="panel form-panel compact-form" novalidate>
+              <div class="panel-header"><div><span class="eyebrow">CORE LIMITS</span><h2>Monthly plan</h2></div></div>
+              <div class="field-stack">
+                <label class="field"><span>Primary monthly income</span><div class="input-prefix"><b class="currency-symbol">₹</b><input id="primaryIncome" type="number" min="0" step="0.01" placeholder="50000" required></div><small>Recurring base income used every month</small><em class="error"></em></label>
+                <label class="field"><span>Monthly spending limit</span><div class="input-prefix"><b class="currency-symbol">₹</b><input id="monthlyLimit" type="number" min="0" step="0.01" placeholder="30000" required></div><small>Hard ceiling for expenses, separate from income</small><em class="error"></em></label>
+                <label class="field"><span>Daily spending limit</span><div class="input-prefix"><b class="currency-symbol">₹</b><input id="dailyLimit" type="number" min="0" step="0.01" placeholder="1500" required></div><small>Non-essential expenses stop when this is reached</small><em class="error"></em></label>
+                <label class="field"><span>Monthly savings target</span><div class="input-prefix"><b class="currency-symbol">₹</b><input id="savingsTarget" type="number" min="0" step="0.01" placeholder="15000" required></div><small>Your target must not exceed monthly income</small><em class="error"></em></label>
+              </div>
+              <div class="budget-check" id="budgetPlanCheck"></div>
+              <button class="btn btn-primary full-btn" type="submit">Save monthly plan</button>
+            </form>
+
+            <div class="stack-panels">
+              <article class="panel">
+                <div class="panel-header"><div><span class="eyebrow">MULTIPLE SOURCES</span><h2>Income sources</h2></div></div>
+                <form id="incomeForm" class="inline-form" novalidate><input id="incomeSource" type="text" maxlength="60" placeholder="Source name" required><div class="input-prefix"><b class="currency-symbol">₹</b><input id="incomeAmount" type="number" min="0.01" step="0.01" placeholder="Amount" required></div><label class="check-field"><input id="incomeRecurring" type="checkbox"><span>Every month</span></label><button class="btn btn-secondary" type="submit">Add source</button></form>
+                <div id="incomeList" class="item-list"></div>
+              </article>
+              <article class="panel">
+                <div class="panel-header"><div><span class="eyebrow">CATEGORY CAPS</span><h2>Category allocations</h2></div><span class="muted" id="allocationTotal">₹0 allocated</span></div>
+                <form id="categoryBudgetForm"><div class="allocation-grid" id="categoryBudgetGrid"></div><button class="btn btn-secondary" type="submit">Save allocations</button></form>
+              </article>
             </div>
+          </div>
         </section>
 
-        <section class="panel">
-            <h2>Set Monthly Budget</h2>
-            <input type="number" id="monthlyBudget" placeholder="Enter monthly budget">
-            <button onclick="setBudget()">Save Budget</button>
-            <p id="budgetStatus">No budget set</p>
+        <!-- Savings -->
+        <section class="view" id="view-savings">
+          <div class="page-intro"><div><span class="eyebrow">BUILD YOUR FUTURE</span><h2>Savings goals</h2><p>Earmark estimated savings once. Goal funding is never added twice.</p></div><button class="btn btn-primary" id="newGoalBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New goal</button></div>
+          <div class="summary-grid savings-summary">
+            <article class="summary-card"><span class="metric-label">Estimated savings</span><strong id="savingsPageCurrent">₹0</strong><small>Income minus expenses</small></article>
+            <article class="summary-card"><span class="metric-label">Monthly target</span><strong id="savingsPageTarget">₹0</strong><small id="savingsPageTargetNote">Not configured</small></article>
+            <article class="summary-card"><span class="metric-label">Earmarked for goals</span><strong id="savingsAllocated">₹0</strong><small>Part of estimated savings</small></article>
+            <article class="summary-card"><span class="metric-label">Unallocated savings</span><strong id="savingsUnallocated">₹0</strong><small>Available to assign</small></article>
+          </div>
+          <article class="panel savings-progress-card"><div class="row-between"><div><span class="eyebrow">THIS MONTH</span><h2>Savings progress</h2></div><strong id="savingsHeroPercent">0%</strong></div><div class="progress-track large green"><i id="savingsHeroProgress"></i></div><div class="progress-labels"><span id="savingsHeroCurrent">₹0 saved</span><span id="savingsHeroTarget">Target ₹0</span></div></article>
+          <div id="goalFormWrap" class="panel goal-form-wrap hidden"><div class="panel-header"><h2 id="goalFormTitle">Create savings goal</h2><button class="icon-btn" id="closeGoalForm" aria-label="Close">×</button></div><form id="goalForm" class="form-grid compact-grid" novalidate><input id="goalId" type="hidden"><label class="field"><span>Goal name</span><input id="goalName" type="text" maxlength="60" placeholder="Emergency Fund" required><em class="error"></em></label><label class="field"><span>Target amount</span><div class="input-prefix"><b class="currency-symbol">₹</b><input id="goalTarget" type="number" min="0.01" step="0.01" required></div><em class="error"></em></label><label class="field"><span>Amount earmarked</span><div class="input-prefix"><b class="currency-symbol">₹</b><input id="goalFunded" type="number" min="0" step="0.01" value="0" required></div><small>Cannot exceed available estimated savings</small><em class="error"></em></label><label class="field"><span>Target date</span><input id="goalDate" type="date"></label><div class="form-actions span-all"><button class="btn btn-secondary" type="button" id="cancelGoalBtn">Cancel</button><button class="btn btn-primary" type="submit">Save goal</button></div></form></div>
+          <div id="goalsGrid" class="goals-grid"></div>
+          <article class="panel"><div class="panel-header"><div><span class="eyebrow">HISTORY</span><h2>Monthly savings</h2></div></div><div class="table-wrap"><table><thead><tr><th>Month</th><th class="align-right">Income</th><th class="align-right">Expenses</th><th class="align-right">Savings</th><th class="align-right">Target status</th></tr></thead><tbody id="savingsHistoryBody"></tbody></table></div></article>
         </section>
 
-        <section class="panel">
-            <h2>Add Income</h2>
-            <input type="number" id="incomeAmount" placeholder="Enter income amount">
-            <button onclick="addIncome()">Add Income</button>
+        <!-- Analytics -->
+        <section class="view" id="view-analytics">
+          <div class="page-intro"><div><span class="eyebrow">DATA-DRIVEN REVIEW</span><h2>Expense analytics</h2><p>Patterns and suggestions calculated only from your recorded data.</p></div><select id="analyticsMonth" class="select-standalone" aria-label="Analytics month"></select></div>
+          <div class="analytics-highlights"><div><span>Highest spending category</span><strong id="highestCategory">—</strong><small id="highestCategoryAmount">No data</small></div><div><span>Lowest active category</span><strong id="lowestCategory">—</strong><small id="lowestCategoryAmount">No data</small></div><div><span>Non-essential share</span><strong id="nonessentialShare">0%</strong><small id="nonessentialShareAmount">No data</small></div></div>
+          <div class="chart-grid">
+            <article class="panel"><div class="panel-header"><div><span class="eyebrow">BREAKDOWN</span><h2>Category spending</h2></div></div><div class="chart-wrap"><canvas id="categoryChart"></canvas><div class="chart-empty">No expenses for this month</div></div></article>
+            <article class="panel"><div class="panel-header"><div><span class="eyebrow">6-MONTH VIEW</span><h2>Income vs expenses</h2></div></div><div class="chart-wrap"><canvas id="incomeExpenseChart"></canvas><div class="chart-empty">No monthly data available</div></div></article>
+            <article class="panel"><div class="panel-header"><div><span class="eyebrow">DAILY RHYTHM</span><h2>Daily spending trend</h2></div></div><div class="chart-wrap"><canvas id="dailyTrendChart"></canvas><div class="chart-empty">No expenses for this month</div></div></article>
+            <article class="panel"><div class="panel-header"><div><span class="eyebrow">SPENDING QUALITY</span><h2>Essential vs non-essential</h2></div></div><div class="chart-wrap"><canvas id="typeChart"></canvas><div class="chart-empty">No expenses for this month</div></div></article>
+          </div>
+          <article class="panel"><div class="panel-header"><div><span class="eyebrow">SMART INSIGHTS</span><h2>What your data says</h2></div></div><div id="fullInsights" class="insights-grid"></div></article>
         </section>
 
-        <section class="panel">
-            <h2>Add Expense</h2>
-
-            <input type="text" id="expenseName" placeholder="Expense name">
-
-            <input type="number" id="expenseAmount" placeholder="Amount">
-
-            <select id="expenseCategory">
-                <option value="">Select Category</option>
-                <option>Food</option>
-                <option>Transport</option>
-                <option>Education</option>
-                <option>Shopping</option>
-                <option>Entertainment</option>
-                <option>Other</option>
-            </select>
-
-            <input type="date" id="expenseDate">
-
-            <button onclick="addExpense()">Add Expense</button>
+        <!-- Reports -->
+        <section class="view" id="view-reports">
+          <div class="page-intro no-print"><div><span class="eyebrow">MONTHLY SUMMARY</span><h2>Reports</h2><p>Review, compare, export or print any recorded month.</p></div><div class="report-actions"><button class="btn btn-secondary" id="exportCsvBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export CSV</button><button class="btn btn-primary" id="printReportBtn"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>Print</button></div></div>
+          <div class="panel report-controls no-print"><label class="field"><span>Report month</span><select id="reportMonth"></select></label><span class="compare-word">compare with</span><label class="field"><span>Comparison month</span><select id="compareMonth"></select></label></div>
+          <div id="printableReport">
+            <div class="report-letterhead"><div class="brand report-brand"><div class="brand-mark"><svg viewBox="0 0 24 24"><path d="M4 17.5V9.8a2 2 0 0 1 1.1-1.78l6-3a2 2 0 0 1 1.8 0l6 3A2 2 0 0 1 20 9.8v7.7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 13h8M8 16h5"/></svg></div><strong>CashPilot</strong></div><div><strong>Monthly Financial Report</strong><span id="reportTitleMonth"></span></div></div>
+            <div class="report-summary" id="reportSummary"></div>
+            <div class="report-comparison panel" id="reportComparison"></div>
+            <div class="report-grid">
+              <article class="panel"><div class="panel-header"><h2>Category-wise spending</h2></div><div class="table-wrap"><table><thead><tr><th>Category</th><th class="align-right">Amount</th><th class="align-right">Share</th></tr></thead><tbody id="reportCategoryBody"></tbody></table></div></article>
+              <article class="panel"><div class="panel-header"><h2>Spending composition</h2></div><div id="reportComposition" class="report-composition"></div></article>
+            </div>
+            <article class="panel report-transactions"><div class="panel-header"><h2>Transactions</h2></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Priority</th><th class="align-right">Amount</th></tr></thead><tbody id="reportTransactionsBody"></tbody></table></div></article>
+            <div class="report-footer"><span>Generated locally by CashPilot</span><span id="reportGeneratedAt"></span></div>
+          </div>
         </section>
 
-        <section class="panel">
-            <h2>Transaction History</h2>
-            <ul id="transactionList"></ul>
+        <!-- Settings -->
+        <section class="view" id="view-settings">
+          <div class="page-intro"><div><span class="eyebrow">PREFERENCES & DATA</span><h2>Settings</h2><p>Control recurring bills, appearance, currency and your local data.</p></div></div>
+          <div class="settings-grid">
+            <article class="panel">
+              <div class="panel-header"><div><span class="eyebrow">PREFERENCES</span><h2>Appearance & currency</h2></div></div>
+              <div class="setting-row"><div><strong>Theme</strong><span>Choose a comfortable viewing mode</span></div><div class="segmented" id="themeSegment"><button data-theme-choice="light">Light</button><button data-theme-choice="dark">Dark</button><button data-theme-choice="system">System</button></div></div>
+              <div class="setting-row"><div><strong>Currency</strong><span>Used across all amounts and exports</span></div><select id="currencySelect"><option value="INR">INR — ₹</option><option value="USD">USD — $</option><option value="EUR">EUR — €</option><option value="GBP">GBP — £</option><option value="AED">AED — د.إ</option></select></div>
+            </article>
+            <article class="panel">
+              <div class="panel-header"><div><span class="eyebrow">DATA PORTABILITY</span><h2>Backup & restore</h2></div></div>
+              <p class="panel-copy">Your data stays in this browser. Export a JSON backup regularly to keep a portable copy.</p>
+              <div class="button-row"><button class="btn btn-secondary" id="backupBtn">Download backup</button><label class="btn btn-secondary file-btn">Restore JSON<input id="restoreInput" type="file" accept="application/json,.json"></label></div>
+            </article>
+            <article class="panel span-2">
+              <div class="panel-header"><div><span class="eyebrow">BILL REMINDERS</span><h2>Recurring expenses</h2></div></div>
+              <form id="recurringForm" class="recurring-form" novalidate><input id="recurringName" type="text" maxlength="60" placeholder="Bill name" required><div class="input-prefix"><b class="currency-symbol">₹</b><input id="recurringAmount" type="number" min="0.01" step="0.01" placeholder="Amount" required></div><select id="recurringCategory" required></select><label class="field mini-field"><span>Due day</span><input id="recurringDay" type="number" min="1" max="31" placeholder="10" required></label><select id="recurringPayment" required><option value="">Payment method</option><option>Cash</option><option>UPI</option><option>Debit Card</option><option>Credit Card</option><option>Bank Transfer</option></select><select id="recurringType"><option value="essential">Essential</option><option value="non-essential">Non-essential</option></select><button class="btn btn-primary" type="submit">Add reminder</button></form>
+              <div id="recurringList" class="item-list recurring-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-header"><div><span class="eyebrow">SAFE PREVIEW</span><h2>Demo mode</h2></div></div><p class="panel-copy">Explore CashPilot with a separate set of illustrative transactions. Your real workspace will not be modified.</p><button class="btn btn-secondary" id="demoModeBtn">Enter demo mode</button>
+            </article>
+            <article class="panel danger-panel">
+              <div class="panel-header"><div><span class="eyebrow">DANGER ZONE</span><h2>Clear local data</h2></div></div><p class="panel-copy">Permanently delete transactions, budgets, incomes, goals and reminders from this workspace.</p><button class="btn btn-danger" id="clearDataBtn">Delete all data</button>
+            </article>
+          </div>
         </section>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
 
-        <section class="panel">
-            <h2>Savings Goal</h2>
-            <input type="text" id="goalName" placeholder="Goal name">
-            <input type="number" id="goalAmount" placeholder="Target amount">
-            <button onclick="addSavingsGoal()">Add Goal</button>
-            <ul id="goalList"></ul>
-        </section>
-    </main>
+  <dialog id="overrideDialog" class="modal">
+    <form method="dialog" id="overrideForm">
+      <div class="modal-icon warning"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20Z"/><path d="M12 9v5M12 18h.01"/></svg></div>
+      <span class="eyebrow">ESSENTIAL EXPENSE OVERRIDE</span><h2>Budget limit exceeded</h2><p id="overrideReason"></p>
+      <div class="override-details" id="overrideDetails"></div>
+      <label class="confirm-check"><input type="checkbox" id="overrideConfirm"><span>I understand this essential expense exceeds my guardrail and I choose to record it.</span></label>
+      <div class="modal-actions"><button class="btn btn-secondary" value="cancel">Go back</button><button class="btn btn-danger" id="confirmOverrideBtn" value="default" disabled>Record with override</button></div>
+    </form>
+  </dialog>
 
-    <script src="script.js"></script>
+  <dialog id="confirmDialog" class="modal small-modal">
+    <form method="dialog"><div class="modal-icon warning"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20Z"/><path d="M12 9v5M12 18h.01"/></svg></div><h2 id="confirmTitle">Are you sure?</h2><p id="confirmText"></p><div class="modal-actions"><button class="btn btn-secondary" value="cancel">Cancel</button><button class="btn btn-danger" id="confirmActionBtn" value="default">Confirm</button></div></form>
+  </dialog>
 </body>
 </html>
