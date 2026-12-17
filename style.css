@@ -7,19 +7,109 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f4f6f9;
+    background: #f1f5f9;
     color: #1e293b;
-    padding: 40px;
-    text-align: center;
 }
 
-h1 {
-    color: #14532d;
-    font-size: 36px;
+header {
+    background: #142d24;
+    color: white;
+    padding: 25px 40px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card, .panel {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.card h3 {
+    font-size: 15px;
+    color: #64748b;
     margin-bottom: 12px;
 }
 
-p {
-    color: #64748b;
-    font-size: 16px;
+.card h2 {
+    font-size: 25px;
+    color: #166534;
+}
+
+.panel {
+    margin-bottom: 22px;
+}
+
+.panel h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+button {
+    background: #166534;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #14532d;
+}
+
+#transactionList, #goalList {
+    list-style: none;
+}
+
+#transactionList li, #goalList li {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+@media (max-width: 750px) {
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 450px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
 }
